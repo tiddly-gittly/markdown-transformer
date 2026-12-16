@@ -14,7 +14,7 @@ exports.startup = function() {
     if (!['text/x-markdown', 'text/markdown', 'application/markdown', 'application/x-markdown'].includes(type)) return;
     const previousMDText = $tw.wiki.getTiddlerText(title);
     if (!previousMDText) return;
-    const { md2tid } = require('$:/plugins/linonetwo/markdown-transformer/md-to-tid.js') as typeof import('md-to-tid');
+    const { md2tid } = $tw.modules.execute('$:/plugins/linonetwo/markdown-transformer/md-to-tid.js') as typeof import('md-to-tid');
     void md2tid(previousMDText).then(tidText => {
       $tw.wiki.setText(title, 'text', undefined, tidText);
       $tw.wiki.setText(title, 'type', undefined, 'text/vnd.tiddlywiki');
