@@ -1,9 +1,12 @@
 /* global describe, it, expect, beforeAll, afterEach, $tw */
 describe('Markdown preview', function () {
-  const { execute } = $tw.modules.execute('$:/plugins/linonetwo/markdown-transformer/agent/preview.js', '');
+  const plugin = '$:/plugins/linonetwo/markdown-transformer';
+  const action = $tw.wiki.getTiddler(`${plugin}/agent/Actions`);
+  const previewTool = $tw.wiki.getTiddler(`${plugin}/agent/preview.js`);
+  const { execute } = $tw.modules.execute(previewTool.fields.title, '');
   const title = 'tests/markdown-transformer/笔记 [计划]';
   const convert = () => $tw.wiki.invokeActionString(
-    '{{$:/plugins/linonetwo/markdown-transformer/agent/Actions}}', null, { sourceTitle: title }, { parentWidget: $tw.rootWidget },
+    `{{${action.fields.title}}}`, null, { sourceTitle: title }, { parentWidget: $tw.rootWidget },
   );
   beforeAll(function () {
     // The CLI can run --test before the plugin's startup task.
@@ -12,6 +15,15 @@ describe('Markdown preview', function () {
     }
   });
   afterEach(() => $tw.wiki.deleteTiddler(title));
+
+  it('distinguishes preview from in-place conversion in the directory', function () {
+    expect(action.hasTag('$:/tags/AI/Prompt/Actions')).toBe(true);
+    expect(action.fields.description).toContain('sourceTitle');
+    expect($tw.wiki.renderTiddler('text/plain', action.fields.title).trim()).toBe('');
+    expect(previewTool.hasTag('$:/tags/AI/Tool')).toBe(true);
+    expect(JSON.parse(previewTool.fields.parameters).required).toEqual(['title']);
+    expect(previewTool.fields.description).toContain('title');
+  });
 
   for (const type of ['text/markdown', 'text/x-markdown', 'application/markdown', 'application/x-markdown']) {
     it('previews ' + type + ' without editing and matches in-place conversion', function () {

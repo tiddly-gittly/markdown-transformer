@@ -2,10 +2,8 @@ title: $:/plugins/linonetwo/markdown-transformer/agent/Actions
 tags: $:/tags/AI/Prompt/Actions
 language: zh-Hans
 caption: 将原条目转换为 WikiText
-description: 将 Markdown 条目的正文和内容类型就地改为太微格式，保留标题和自定义字段。
+description: 传入 sourceTitle（Markdown 条目标题），就地将正文和类型改为 WikiText，保留标题和自定义字段。
 type: text/vnd.tiddlywiki
-
-把 Markdown 条目标题传给变量 sourceTitle。转换完成后，原条目的 text 是 WikiText 源文，type 变为 text/vnd.tiddlywiki。
 
 <$list filter="[<sourceTitle>!is[blank]]" variable="source">
 <$action-sendmessage $message="tm-md-tiddler-to-tid" $param=<<source>>/>
