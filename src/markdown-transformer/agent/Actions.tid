@@ -1,0 +1,11 @@
+title: $:/plugins/linonetwo/markdown-transformer/agent/Actions
+tags: $:/tags/AI/Prompt/Actions
+language: zh-Hans
+caption: 将原条目转换为 WikiText
+type: text/vnd.tiddlywiki
+
+把 Markdown 条目标题传给变量 sourceTitle。转换完成后，原条目的 text 是 WikiText 源文，type 变为 text/vnd.tiddlywiki。
+
+<$list filter="[<sourceTitle>!is[blank]]" variable="source">
+<$action-sendmessage $message="tm-md-tiddler-to-tid" $param=<<source>>/>
+</$list>

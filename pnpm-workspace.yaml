@@ -10,3 +10,7 @@ allowBuilds:
 
 publicHoistPattern:
   - '*eslint*'
+
+# The published md-to-tid bundle assumes a DOM even in the Node wiki worker.
+patchedDependencies:
+  md-to-tid@0.1.1: patches/md-to-tid@0.1.1.patch
