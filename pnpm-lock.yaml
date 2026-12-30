@@ -4,13 +4,19 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  md-to-tid@0.1.1: 55c8b6f8341a870dc4e63d80a3795927f408cda52256cf97b7adeeee6f645177
+
 importers:
 
   .:
     dependencies:
+      character-entities:
+        specifier: ^2.0.2
+        version: 2.0.2
       md-to-tid:
-        specifier: ^0.1.0
-        version: 0.1.1
+        specifier: 0.1.1
+        version: 0.1.1(patch_hash=55c8b6f8341a870dc4e63d80a3795927f408cda52256cf97b7adeeee6f645177)
       npm-check-updates:
         specifier: ^20.0.1
         version: 20.0.1
@@ -6774,7 +6780,7 @@ snapshots:
 
   math-intrinsics@1.1.0: {}
 
-  md-to-tid@0.1.1:
+  md-to-tid@0.1.1(patch_hash=55c8b6f8341a870dc4e63d80a3795927f408cda52256cf97b7adeeee6f645177):
     dependencies:
       '@types/mdast': 4.0.4
       '@types/unist': 3.0.3

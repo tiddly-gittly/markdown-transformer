@@ -1,0 +1,13 @@
+diff --git a/dist/index.mjs b/dist/index.mjs
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -114,1 +114,1 @@
+-const element = document.createElement('i');
++import { characterEntities } from 'character-entities';
+@@ -121,3 +121,3 @@
+-  const characterReference = '&' + value + ';';
+-  element.innerHTML = characterReference;
+-  const character = element.textContent;
++  const characterReference = '&' + value + ';';
++  if (!Object.prototype.hasOwnProperty.call(characterEntities, value)) return false;
++  const character = characterEntities[value];

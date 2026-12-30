@@ -55,7 +55,8 @@
     "@playwright/test": "^1.59.1"
   },
   "dependencies": {
-    "md-to-tid": "^0.1.0",
+    "character-entities": "^2.0.2",
+    "md-to-tid": "0.1.1",
     "npm-check-updates": "^20.0.1",
     "tiddlywiki": "^5.3.8",
     "tiddlywiki-plugin-dev": "^0.5.7"

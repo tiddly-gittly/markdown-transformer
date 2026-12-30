@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/prefer-nullish-coalescing */
-/* eslint-disable @typescript-eslint/strict-boolean-expressions */
+import { isMarkdown } from './isMarkdown';
 
 exports.name = 'md-to-tid-message';
 exports.platforms = ['browser', 'node'];
@@ -10,15 +9,11 @@ exports.startup = function() {
   $tw.rootWidget.addEventListener('tm-md-tiddler-to-tid', function(event) {
     const title = event.param || event.tiddlerTitle;
     if (!title) return;
-    const type = $tw.wiki.getTiddler(title)?.fields?.type || 'text/vnd.tiddlywiki';
-    if (!['text/x-markdown', 'text/markdown', 'application/markdown', 'application/x-markdown'].includes(type)) return;
-    const previousMDText = $tw.wiki.getTiddlerText(title);
-    if (!previousMDText) return;
-    const { md2tid } = $tw.modules.execute('$:/plugins/linonetwo/markdown-transformer/md-to-tid.js') as typeof import('md-to-tid');
-    void md2tid(previousMDText).then(tidText => {
-      $tw.wiki.setText(title, 'text', undefined, tidText);
-      $tw.wiki.setText(title, 'type', undefined, 'text/vnd.tiddlywiki');
-    });
+    const entry = $tw.wiki.getTiddler(title);
+    if (!entry || !isMarkdown(entry)) return;
+    const { md2tid } = $tw.modules.execute('$:/plugins/linonetwo/markdown-transformer/md-to-tid.js', '') as typeof import('md-to-tid');
+    const text = md2tid(entry.getFieldString('text'));
+    $tw.wiki.addTiddler(new $tw.Tiddler(entry, { text, type: 'text/vnd.tiddlywiki' }, $tw.wiki.getModificationFields()));
     return false;
   });
 };

@@ -1,0 +1,6 @@
+title: $:/plugins/linonetwo/markdown-transformer/agent/Describe
+tags: $:/tags/AI/Prompt/Describe
+language: zh-Hans
+type: text/plain
+
+将 Markdown 条目转换为太微 WikiText，可以预览结果或就地转换原条目。
