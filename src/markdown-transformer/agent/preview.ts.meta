@@ -1,10 +1,8 @@
 title: $:/plugins/linonetwo/markdown-transformer/agent/preview.js
 type: application/javascript
-module-type: tidgi-ai-tool
+module-type: ai-tool
 tags: $:/tags/AI/Tool
 language: zh-Hans
 name: markdown_preview_wikitext
 description: 传入 title（Markdown 条目标题），返回转换后的 WikiText 源文，保留原条目。
 parameters: {"type":"object","properties":{"title":{"type":"string","minLength":1,"description":"Markdown 条目标题"}},"required":["title"],"additionalProperties":false}
-kind: module
-module: $:/plugins/linonetwo/markdown-transformer/agent/preview.js

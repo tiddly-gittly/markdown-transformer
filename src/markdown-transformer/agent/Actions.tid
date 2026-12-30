@@ -3,6 +3,7 @@ tags: $:/tags/AI/Prompt/Actions
 language: zh-Hans
 caption: 将原条目转换为 WikiText
 description: 传入 sourceTitle（Markdown 条目标题），就地将正文和类型改为 WikiText，保留标题和自定义字段。
+parameters: {"type":"object","properties":{"sourceTitle":{"type":"string","minLength":1,"description":"要就地转换的 Markdown 条目标题"}},"required":["sourceTitle"],"additionalProperties":false}
 type: text/vnd.tiddlywiki
 
 <$list filter="[<sourceTitle>!is[blank]]" variable="source">
